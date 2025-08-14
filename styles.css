@@ -1,0 +1,170 @@
+/*
+	Basic, clean, responsive styles for the Rule of 72 calculator.
+	Focus on readability, accessible contrast, and touch-friendly targets.
+*/
+
+:root {
+	--bg: #0f172a;            /* slate-900 */
+	--card: #111827;          /* gray-900 */
+	--text: #e5e7eb;          /* gray-200 */
+	--muted: #94a3b8;         /* slate-400 */
+	--accent: #22c55e;        /* green-500 */
+	--accent-strong: #16a34a; /* green-600 */
+	--error: #ef4444;         /* red-500 */
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html, body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+		Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+	background: radial-gradient(1200px 800px at 50% -10%, #1f2937 0%, var(--bg) 60%);
+	color: var(--text);
+	line-height: 1.6;
+}
+
+.container {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	justify-content: center;
+}
+
+.header {
+	text-align: center;
+	margin-bottom: 16px;
+}
+
+.header h1 {
+	margin: 0 0 8px 0;
+	font-size: clamp(1.5rem, 2.5vw + 1rem, 2.25rem);
+}
+
+.subtitle {
+	margin: 0 auto;
+	max-width: 60ch;
+	color: var(--muted);
+}
+
+.card {
+	background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	backdrop-filter: blur(6px);
+	border-radius: 16px;
+	padding: 20px;
+	box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.controls {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.control .select {
+	appearance: auto;
+}
+
+.label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 600;
+}
+
+.input-row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 12px;
+}
+
+.input {
+	width: 100%;
+	padding: 12px 14px;
+	font-size: 1rem;
+	color: var(--text);
+	background: #0b1020;
+	border: 1px solid rgba(255,255,255,0.12);
+	border-radius: 10px;
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+}
+
+.button {
+	padding: 12px 18px;
+	font-size: 1rem;
+	font-weight: 600;
+	color: #052e16;
+	background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+	border: 1px solid rgba(0,0,0,0.1);
+	border-radius: 10px;
+	cursor: pointer;
+	transition: transform 0.06s ease, filter 0.2s ease;
+}
+
+.button:hover { filter: brightness(1.05); }
+.button:active { transform: translateY(1px); }
+
+.help-text {
+	margin-top: 8px;
+	color: var(--muted);
+	font-size: 0.925rem;
+}
+
+.result {
+	margin-top: 16px;
+	padding: 14px;
+	border-radius: 12px;
+	background: #0b1224;
+	border: 1px solid rgba(255,255,255,0.08);
+	min-height: 52px;
+	display: flex;
+	align-items: center;
+}
+
+.result.success { border-color: rgba(34, 197, 94, 0.35); }
+.result.error { border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
+
+.footer {
+	margin-top: 16px;
+	text-align: center;
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+/* Screen-reader only utility */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Responsive tweaks */
+@media (max-width: 520px) {
+	.input-row { grid-template-columns: 1fr; }
+	.button { width: 100%; }
+	.controls { grid-template-columns: 1fr; }
+}
+
+

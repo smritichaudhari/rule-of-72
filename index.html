@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rule of 72 Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container" role="main">
+      <header class="header">
+        <h1>Rule of 72 Calculator</h1>
+        <p class="subtitle">
+          The <strong>Rule of 72</strong> is a quick way to estimate how many years it
+          will take for an investment to double at a fixed annual rate of return.
+          Simply divide 72 by the interest rate.
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="calc-title">
+        <h2 id="calc-title" class="sr-only">Calculator</h2>
+
+        <!-- Controls: Language and Currency -->
+        <div class="controls">
+          <div class="control">
+            <label for="language" class="label" id="language-label">Language</label>
+            <select id="language" class="input select">
+              <option value="en" selected>English</option>
+              <option value="ne">नेपाली</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="currency" class="label" id="currency-label">Currency</label>
+            <select id="currency" class="input select">
+              <option value="USD" selected>USD ($)</option>
+              <option value="NPR">NPR (रु)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Calculator Form -->
+        <form id="calculator-form" novalidate>
+          <label for="amount" class="label" id="amount-label">Amount (USD)</label>
+          <div class="input-row">
+            <input
+              id="amount"
+              name="amount"
+              class="input"
+              type="number"
+              inputmode="decimal"
+              step="0.01"
+              min="0.01"
+              placeholder="e.g., 10000"
+              aria-describedby="amount-help"
+              required
+            />
+          </div>
+          <p id="amount-help" class="help-text">Enter a positive amount (greater than 0). Values are treated as USD.</p>
+
+          <label for="interestRate" class="label" id="rate-label">Annual interest rate (%)</label>
+          <div class="input-row">
+            <!-- Numeric input for rate in percent -->
+            <input
+              id="interestRate"
+              name="interestRate"
+              class="input"
+              type="number"
+              inputmode="decimal"
+              step="0.01"
+              min="0.0000001"
+              placeholder="e.g., 6"
+              aria-describedby="rate-help"
+              required
+            />
+            <button type="submit" class="button" id="calculate-btn">Calculate</button>
+          </div>
+          <p id="rate-help" class="help-text">Enter a positive percentage (greater than 0).</p>
+        </form>
+
+        <!-- Result Output -->
+        <div id="result" class="result" aria-live="polite"></div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          <span id="footer-label">Formula used:</span> <code>Years = 72 / Interest&nbsp;Rate</code>
+        </p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
